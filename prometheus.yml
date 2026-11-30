@@ -1,0 +1,40 @@
+global:
+  scrape_interval: 15s  # How often to scrape metrics
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['192.168.5.37:9090']  # Prometheus itself
+
+  - job_name: 'user-service'
+    static_configs:
+      - targets: ['host.docker.internal:8081']  # Adjust for your service
+
+  - job_name: 'logistic-service'
+    static_configs:
+      - targets: ['host.docker.internal:8087']
+
+  - job_name: 'discovery-service'
+    static_configs:
+      - targets: [ 'host.docker.internal:8761' ]
+
+  - job_name: 'cart-service'
+    static_configs:
+      - targets: [ 'host.docker.internal:8761' ]
+
+
+  - job_name: 'order-service'
+    static_configs:
+      - targets: [ 'host.docker.internal:8761' ]
+
+  - job_name: 'product-service'
+    static_configs:
+      - targets: ['host.docker.internal:8761']
+
+  - job_name: 'payment-service'
+    static_configs:
+      - targets: [ 'host.docker.internal:8761' ]
+
+  - job_name: 'kafka'
+    static_configs:
+      - targets: ['host.docker.internal:9092']

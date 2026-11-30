@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+      routes:
+        - id: doctor-service
+          uri: lb://doctor-management
+          predicates:
+            - Path=/api/doctors/**
+
+        - id: patient-service
+          uri: lb://patient-service
+          predicates:
+            - Path=/api/patients/**
+
+        - id: hospital-service
+          uri: lb://hospital-management
+          predicates:
+            - Path=/api/hospitals/**
+
+        - id: appointment-service
+          uri: lb://appointment-management
+          predicates:
+            - Path=/api/appointments/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+  instance:
+    prefer-ip-address: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+
+api:
+  auth-service: http://localhost:8000/
+  auth-service-path: ""
